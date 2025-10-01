@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/style2.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <h1>Bem-vindo, Usuário1</h1>
+        <form action="/logout" method="POST">
+            <button type="submit" class="logout">Logout</button>
+        </form>
+
+        <div id="Resultado"></div>
+
+        <button onclick="exibirStatus(200)">Status 200</button>
+        <button onclick="exibirStatus(404)">Status 404</button>
+        <button onclick="exibirStatus(500)">Status 500</button>
+        <button onclick="exibirStatus(403)">Status 403</button>
+        <button onclick="exibirStatus(401)">Status 401</button>
+    </div>
+
+    <script>
+     function exibirStatus(codigo) {
+      const resultadoDiv = document.getElementById('Resultado');
+      let explicacao = "";
+
+      switch (codigo) {
+        case 200:
+          explicacao = "<strong>200 OK:</strong> A requisição foi bem-sucedida. O servidor retornou a resposta esperada.";
+          break;
+        case 404:
+          explicacao = "<strong>404 Not Found:</strong> O recurso solicitado não foi encontrado no servidor.";
+          break;
+        case 500:
+          explicacao = "<strong>500 Internal Server Error:</strong> Ocorreu um erro inesperado no servidor.";
+          break;
+        case 403:
+          explicacao = "<strong>403 Forbidden:</strong> O servidor entendeu a requisição, mas recusou a autorização.";
+          break;
+        case 401:
+          explicacao = "<strong>401 Unauthorized:</strong> É necessário autenticação para acessar o recurso.";
+          break;
+      }
+
+      resultadoDiv.innerHTML = `⚽ Código de status: <strong>${codigo}</strong><br><br>${explicacao}`;
+    }   
+    </script>
+</body>
+
+</html>
